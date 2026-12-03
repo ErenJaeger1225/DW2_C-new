@@ -20,7 +20,7 @@ namespace RestApi.Web;
                 {
                     p.Id = await s.AgregarAsync(p);
                     return Results.Created($"/platos/{p.Id}", p);
-                }));
+                })).RequireAuthorization("SoloAdmin");
 
             grupo.MapPut("/{id:int}", (int id, Plato p, PlatoServicio s) =>
            Respuestas.Manejar(async () =>
@@ -28,13 +28,13 @@ namespace RestApi.Web;
                p.Id = id;
                await s.ActualizarAsync(p);
                return Results.Ok(p);
-           }));
+           })).RequireAuthorization("SoloAdmin");
 
             grupo.MapDelete("/{id:int}", (int id, PlatoServicio s) =>
                 Respuestas.Manejar(async () =>
                 {
                     await s.EliminarAsync(id);
                     return Results.NoContent();      // 204
-                }));
+                })).RequireAuthorization("SoloAdmin");
         }
     }
