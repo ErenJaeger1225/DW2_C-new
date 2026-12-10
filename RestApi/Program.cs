@@ -23,6 +23,9 @@ builder.Services.AddScoped<MesaServicio>();
 // Usuario Servicio
 builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
 builder.Services.AddScoped<UsuarioServicio>();
+// Pedido Servicio
+builder.Services.AddScoped<IPedidoRepositorio, PedidoRepositorio>();
+builder.Services.AddScoped<PedidoServicio>();
 // JWT - Login
 builder.Services.AddScoped<TokenServicio>();
 builder.Services.AddScoped<AuthServicio>();
@@ -86,6 +89,7 @@ app.UseAuthorization();
 app.MapPlatoEndpoints();
 app.MapCategoriaEndpoints();
 app.MapMesaEndpoints();
+app.MapPedidoEndpoints();
 app.MapUsuarioEndpoints();
 app.MapAuthEndpoints();
 

@@ -4,3 +4,47 @@ GET {{RestApi_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+### PEDIDO - Crear nuevo pedido (SIN AUTORIZACIÓN - Cliente desde la mesa)
+POST {{RestApi_HostAddress}}/pedidos
+Content-Type: application/json
+
+{
+  "mesaId": 1,
+  "estado": "Pendiente",
+  "detalles": []
+}
+
+###
+
+### PEDIDO - Crear pedido con detalles (SIN AUTORIZACIÓN)
+POST {{RestApi_HostAddress}}/pedidos
+Content-Type: application/json
+
+{
+  "mesaId": 2,
+  "estado": "Pendiente",
+  "detalles": [
+    {
+      "platoId": 1,
+      "cantidad": 2,
+      "precioUnitario": 12.50
+    }
+  ]
+}
+
+###
+
+### PEDIDO - Obtener pedidos activos (CON TOKEN)
+GET {{RestApi_HostAddress}}/pedidos/activos
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
+
+### PEDIDO - Avanzar estado del pedido (CON TOKEN)
+PATCH {{RestApi_HostAddress}}/pedidos/1/avanzar
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+###
